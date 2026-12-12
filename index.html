@@ -28,7 +28,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 button.card:hover,button.card[aria-pressed=true]{border-color:var(--or)}
 button.card span{display:block;color:var(--mut);font-size:.85rem;margin-top:4px}
 .detail{margin-top:12px;border-color:var(--or)}
-.detail h4{margin-top:12px;font-size:.8rem;color:var(--or);text-transform:uppercase;letter-spacing:.08em}
+.detail h4{font-size:.95rem;color:var(--or)}
+.sub-role{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.sub-role .btn{margin-top:10px}
 ul{padding-left:20px}
 ol.flow{list-style:none;padding:0;margin-top:14px}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:8px}
@@ -89,9 +91,9 @@ footer{padding:28px 0 90px;border-top:1px solid var(--line);color:var(--mut);fon
 </section>
 
 <section id="divisi">
-  <h2>Enam divisi</h2>
-  <p class="sub">Ketuk divisi untuk lihat tugasnya.</p>
-  <p class="note">Rincian tugas di bawah disusun dari fokus penilaian di rancangan. Perlu dicek tim sebelum dipakai.</p>
+  <h2>Pilih divisi</h2>
+  <p class="sub">Ketuk divisi untuk lihat sub-divisi dan tugasnya.</p>
+  <p class="note">Rincian tugas tiap sub-divisi masih draf. Perlu dicek tim sebelum dipakai.</p>
   <div class="grid" id="divGrid"></div>
   <div class="card detail" id="divDetail" hidden aria-live="polite"></div>
 </section>
@@ -117,6 +119,7 @@ footer{padding:28px 0 90px;border-top:1px solid var(--line);color:var(--mut);fon
   <details><summary>Ada batas umur?</summary><p>Tidak ada.</p></details>
   <details><summary>Harus kirim portofolio?</summary><p>Tidak wajib. Kalau punya, tempel linknya (Drive, Behance, dan sejenisnya). Pastikan aksesnya bisa dibuka.</p></details>
   <details><summary>Boleh pilih dua divisi?</summary><p>Boleh: satu divisi utama, satu cadangan (opsional).</p></details>
+  <details><summary>Peran yang saya mau tidak ada di daftar?</summary><p>Pilih <b>Usulan sendiri</b>, lalu ceritakan idemu.</p></details>
   <details><summary>Pertanyaan teknisnya di mana?</summary><p>Dibahas saat interview, sesuai divisi yang dipilih.</p></details>
   <details><summary>Datanya dipakai buat apa?</summary><p>Hanya untuk proses seleksi. Di halaman contoh ini isianmu tidak dikirim, cuma tersimpan di browsermu sendiri.</p></details>
 </section>
@@ -129,14 +132,30 @@ footer{padding:28px 0 90px;border-top:1px solid var(--line);color:var(--mut);fon
 const $=s=>document.querySelector(s);
 const el=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==='class')n.className=v;else if(k in n&&typeof v!=='string')n[k]=v;else n.setAttribute(k,v)}n.append(...kids.filter(k=>k!==null&&k!==false));return n};
 
+/* grup -> sub-divisi: n = nama, t = tugas, v = yang dinilai, porto = tampilkan kolom portofolio, offline = tanya kesiapan offline */
 const DIV=[
- {n:'Koordinator Lapangan (Korlap)',s:'Kegiatan offline dan project',t:['Mengoordinasi kegiatan dan project di lapangan','Membagi tugas saat acara','Mengatasi kendala mendadak'],v:'Kepemimpinan, koordinasi, pemecahan masalah, kesiapan offline',p:'Tidak perlu'},
- {n:'Social Media (Content Planner)',s:'Rencana dan isi konten',t:['Menyusun jadwal dan ide konten','Menjaga gaya bahasa fanbase','Membaca engagement'],v:'Kreativitas, perencanaan konten, pemahaman tren dan identitas',p:'Opsional'},
- {n:'Designer',s:'Visual fanbase',t:['Membuat poster dan aset visual','Mengerjakan brief dan revisi','Menjaga identitas visual'],v:'Kemampuan desain, adaptasi brief, manajemen waktu',p:'Opsional'},
- {n:'Designer Esport',s:'Visual tim esport',t:['Poster pertandingan dan turnamen','Roster dan player card','Aset tim esport bernuansa kompetitif'],v:'Desain, pemahaman esport, konsistensi identitas',p:'Opsional'},
- {n:'Admin Esport',s:'Tim dan kegiatan game',t:['Mengurus tim dan jadwal main','Mengurus keikutsertaan turnamen','Menghidupkan komunitas game'],v:'Pengetahuan esport, pengelolaan tim, komunikasi',p:'Tidak perlu'},
- {n:'Video Editor',s:'TikTok, Reels, dokumentasi',t:['Mengedit video pendek','Mengolah dokumentasi kegiatan','Menyesuaikan format tiap platform'],v:'Editing, alur cerita, kreativitas, pemahaman platform',p:'Opsional'}];
-
+ {g:'Lapangan & Event',s:'Kegiatan offline dan dokumentasi',sub:[
+  {n:'Koordinasi Lapangan',t:'Mengoordinasi kegiatan di lapangan, membagi tugas, mengatasi kendala mendadak.',v:'Kepemimpinan, koordinasi, pemecahan masalah',offline:1},
+  {n:'Dokumenter Event',t:'Memotret dan merekam kegiatan, merapikan arsip dokumentasi.',v:'Foto/video, kepekaan momen, kerapian arsip',offline:1,porto:1}]},
+ {g:'Media',s:'Konten dan akun sosial',sub:[
+  {n:'Content Planner',t:'Menyusun jadwal dan ide konten.',v:'Perencanaan, kreativitas, pemahaman tren',porto:1},
+  {n:'Social Media Handler',t:'Memposting konten, membalas interaksi, memantau engagement.',v:'Komunikasi, ketepatan waktu, menjaga gaya bahasa',porto:1},
+  {n:'Copywriter',t:'Menulis caption, berita, dan pengumuman.',v:'Kemampuan menulis, ketelitian, gaya bahasa fanbase',porto:1}]},
+ {g:'Kreatif',s:'Desain, ilustrasi, dan video',sub:[
+  {n:'Designer Graphic (Fanbase)',t:'Membuat poster dan aset visual fanbase.',v:'Kemampuan desain, adaptasi brief, revisi',porto:1},
+  {n:'Designer Graphic (eSports)',t:'Poster pertandingan, roster, player card.',v:'Desain, pemahaman esports, konsistensi identitas',porto:1},
+  {n:'Artist 2D / 3D',t:'Membuat ilustrasi atau karakter. Bisa 3D jadi nilai tambah.',v:'Kemampuan gambar, gaya visual, 3D (opsional)',porto:1},
+  {n:'Video Editor',t:'Mengedit video pendek dan dokumentasi.',v:'Editing, alur cerita, pemahaman platform',porto:1}]},
+ {g:'eSports',s:'Tim dan kegiatan game',sub:[
+  {n:'Admin eSports',t:'Mengurus tim, jadwal main, dan turnamen.',v:'Pengetahuan esports, pengelolaan tim, komunikasi'}]},
+ {g:'Komunitas',s:'Menjaga grup dan anggota',sub:[
+  {n:'Moderator',t:'Menjaga grup, menyambut anggota baru, menengahi keributan.',v:'Kesabaran, sikap netral, komunikasi'}]},
+ {g:'Teknologi',s:'Situs dan mini game',sub:[
+  {n:'Web / Developer',t:'Merawat situs, form, dan mini game.',v:'Kemampuan teknis, pemecahan masalah, keamanan data',porto:1}]},
+ {g:'Usulan sendiri',s:'Punya ide peran lain? Ajukan di sini',sub:[
+  {n:'Usulan sendiri',t:'Kamu yang tentukan perannya. Kami terbuka buat yang mau menuangkan kreativitas.',v:'Ide, manfaat untuk Cavallery, kesiapan menjalankan',porto:1}]}];
+const ROLES=DIV.flatMap(g=>g.sub);
+const OWN='Usulan sendiri';
 const FLOW=[['Daftar online','Isi form. Catat nomor pendaftaranmu.'],['Seleksi administrasi','Tim memeriksa kelengkapan dan jawaban form.'],['Interview','Interview singkat lewat Discord: pertanyaan umum, teknis, dan studi kasus sesuai divisi.'],['Evaluasi akhir','Interviewer menilai dengan rubrik yang sama, lalu dibahas bersama.'],['Pengumuman','Jadwal dan cara pengumuman: belum ditentukan.'],['Onboarding','Kenalan struktur tim, cara kerja, aturan, dan tugas divisi.']];
 
 /* n = nama field, l = label, t = tipe, r = wajib, note = catatan tim */
@@ -159,16 +178,20 @@ const STEPS=[
   {n:'jam_minggu',l:'Perkiraan waktu untuk Cavallery per minggu',t:'radio',r:1,o:['Di bawah 3 jam','3–7 jam','8–14 jam','15 jam ke atas'],note:'Menilai komitmen secara terukur.'}]},
  {title:'Divisi',f:[
   {n:'divisi',l:'Divisi utama',t:'select',r:1,note:'Menentukan materi interview.'},
+  {n:'usulan_nama',l:'Nama peran atau divisi yang kamu usulkan',t:'text',r:1,max:60,only:OWN,note:'Muncul kalau pilih Usulan sendiri.'},
+  {n:'usulan_ide',l:'Apa yang mau kamu kerjakan, dan apa manfaatnya buat Cavallery?',t:'textarea',r:1,min:40,max:600,only:OWN,note:'Bahan penilaian usulan. Tim memutuskan apakah peran ini dibuka.'},
   {n:'divisi_alt',l:'Divisi cadangan',t:'select',h:'Harus beda dari divisi utama.',note:'Opsional.'},
   {n:'alasan_divisi',l:'Kenapa divisi itu?',t:'textarea',r:1,min:30,max:400,note:'Satu pertanyaan saja. Pertanyaan teknis pindah ke interview.'},
-  {n:'offline',l:'Siap terlibat langsung di kegiatan offline, termasuk kalau butuh waktu dan tenaga lebih?',t:'radio',r:1,o:['Siap','Tergantung jadwal','Belum bisa'],only:DIV[0].n,note:'Hanya muncul untuk Korlap.'},
-  {n:'porto',l:'Link portofolio',t:'url',max:300,h:'Opsional. Pastikan link bisa dibuka.',only:[1,2,3,5].map(i=>DIV[i].n),note:'Link, bukan unggah file.'},
+  {n:'offline',l:'Siap terlibat langsung di kegiatan offline, termasuk kalau butuh waktu dan tenaga lebih?',t:'radio',r:1,o:['Siap','Tergantung jadwal','Belum bisa'],only:ROLES.filter(d=>d.offline).map(d=>d.n),note:'Hanya untuk peran lapangan.'},
+  {n:'porto',l:'Link portofolio',t:'url',max:300,h:'Opsional. Pastikan link bisa dibuka.',only:ROLES.filter(d=>d.porto).map(d=>d.n),note:'Link, bukan unggah file.'},
   {n:'setuju',l:'Persetujuan',t:'checks',r:1,all:1,o:['Saya bersedia mengikuti aturan, menjaga privasi internal, dan menjalankan tugas.','Saya punya LINE dan bersedia bergabung di grup utama.','Saya punya Discord dan bersedia ikut interview singkat di sana.','Saya setuju data ini dipakai untuk proses seleksi.'],note:'Teks persetujuan data perlu dilengkapi: siapa yang bisa melihat dan berapa lama disimpan.'}]}
 ];
 const FIELDS=STEPS.flatMap(s=>s.f);
 const KEY='oprec-cavallery-contoh';
 let data={},step=0,reached=0;
 try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');data=s.data||{};step=reached=Math.min(s.step||0,3)}catch{}
+/* draf lama bisa menyimpan nama divisi yang sudah tidak ada */
+for(const k of ['divisi','divisi_alt'])if(data[k]&&!ROLES.some(d=>d.n===data[k])){delete data[k];step=reached=Math.min(step,2)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({data,step}))}catch{}};
 
 const shown=f=>!f.only||[].concat(f.only).includes(data.divisi);
@@ -203,7 +226,7 @@ function build(f){
     box.append(wrap);
   }else{
     let i;
-    if(f.t==='select'){i=el('select',{id},el('option',{value:''},'— pilih —'),...DIV.map(d=>el('option',{value:d.n},d.n)));}
+    if(f.t==='select'){i=el('select',{id},el('option',{value:''},'— pilih —'),...DIV.map(g=>el('optgroup',{label:g.g},...g.sub.map(d=>el('option',{value:d.n},d.n)))));}
     else if(f.t==='textarea')i=el('textarea',{id});
     else i=el('input',{id,type:f.t,...(f.t==='number'?{inputmode:'numeric'}:{})});
     if(f.max)i.setAttribute('maxlength',f.max);
@@ -220,7 +243,7 @@ function mark(f,box){const p=problem(f);box.classList.toggle('bad',!!p);box.quer
 function update(f,box){
   count(f,box);
   if(box.classList.contains('bad'))mark(f,box);
-  if(f.n==='divisi'){FIELDS.forEach(x=>{const b=$(`[data-n="${x.n}"]`);if(b&&x.only)b.hidden=!shown(x)});pick(data.divisi,false)}
+  if(f.n==='divisi'){FIELDS.forEach(x=>{const b=$(`[data-n="${x.n}"]`);if(b&&x.only)b.hidden=!shown(x)});pick(groupOf(data.divisi))}
   progress();
 }
 function progress(){
@@ -266,7 +289,7 @@ $('#f').onsubmit=e=>{
   if(bad>=0){go(bad);check(bad);return}
   const no='CONTOH-'+Math.random().toString(36).slice(2,7).toUpperCase();
   const text=`Nomor: ${no}\n`+FIELDS.filter(shown).map(f=>`${f.l}: ${value(f)||'-'}`).join('\n');
-  const who=data.panggilan, div=data.divisi;
+  const who=data.panggilan, div=data.divisi===OWN?`usulan "${data.usulan_nama}"`:data.divisi;
   clear();
   const copy=el('button',{type:'button',class:'btn ghost'},'Salin ringkasan');
   copy.onclick=()=>navigator.clipboard.writeText(text).then(()=>copy.textContent='Tersalin',()=>copy.textContent='Gagal menyalin');
@@ -277,18 +300,20 @@ $('#f').onsubmit=e=>{
   $('#form').scrollIntoView();
 };
 
-function pick(name,sync=true){
-  const d=DIV.find(x=>x.n===name);
-  document.querySelectorAll('#divGrid button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===name)));
-  const box=$('#divDetail');box.hidden=!d;if(!d)return;
-  const use=el('button',{type:'button',class:'btn'},'Daftar divisi ini');
-  use.onclick=()=>{data.divisi=d.n;save();$('#done').hidden=true;$('#f').hidden=$('#steps').hidden=false;go(step>2?2:step)};
-  box.replaceChildren(el('h3',{},d.n),el('h4',{},'Tugas'),el('ul',{},...d.t.map(t=>el('li',{},t))),el('h4',{},'Yang dinilai'),el('p',{},d.v),el('h4',{},'Portofolio'),el('p',{},d.p),el('div',{class:'row'},use));
+const groupOf=role=>DIV.find(g=>g.sub.some(d=>d.n===role));
+function pick(group){
+  document.querySelectorAll('#divGrid button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===group?.g)));
+  const box=$('#divDetail');box.hidden=!group;if(!group)return;
+  box.replaceChildren(el('h3',{},group.g),...group.sub.map(d=>{
+    const use=el('button',{type:'button',class:'btn'},d.n===OWN?'Ajukan peran':'Daftar di sini');
+    use.onclick=()=>{data.divisi=d.n;save();$('#done').hidden=true;$('#f').hidden=$('#steps').hidden=false;go(step>2?2:step)};
+    return el('div',{class:'sub-role'},el('h4',{},d.n),el('p',{},d.t),el('p',{class:'hint'},`Dinilai: ${d.v} · Portofolio: ${d.porto?'opsional':'tidak perlu'}`),use);
+  }));
 }
-DIV.forEach(d=>{const b=el('button',{type:'button',class:'card','data-n':d.n,'aria-pressed':'false'},el('b',{},d.n),el('span',{},d.s));b.onclick=()=>pick(d.n);$('#divGrid').append(b)});
+DIV.forEach(g=>{const b=el('button',{type:'button',class:'card','data-g':g.g,'aria-pressed':'false'},el('b',{},g.g),el('span',{},g.s),el('span',{},g.g===OWN?'Terbuka buat idemu':g.sub.map(d=>d.n).join(' · ')));b.onclick=()=>pick(g);$('#divGrid').append(b)});
 FLOW.forEach(([t,x],i)=>$('#flow').append(el('li',{},el('details',{},el('summary',{},`${i+1}. ${t}`),el('p',{},x)))));
 $('#team').onclick=e=>{const on=document.body.classList.toggle('team');e.target.textContent='Catatan tim: '+(on?'nyala':'mati');e.target.setAttribute('aria-pressed',on)};
-pick(data.divisi);render();
+pick(groupOf(data.divisi));render();
 </script>
 </body>
 </html>
