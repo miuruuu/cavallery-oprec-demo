@@ -45,7 +45,7 @@ details p{color:var(--mut);margin-top:8px;font-size:.92rem}
 fieldset{border:0}
 .req{color:var(--or)}
 .opt{color:var(--mut);font-weight:400;font-size:.82rem}
-input[type=text],input[type=tel],input[type=number],input[type=url],select,textarea{width:100%;background:#0b0908;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:inherit}
+input[type=text],input[type=number],input[type=url],select,textarea{width:100%;background:#0b0908;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:inherit}
 textarea{resize:vertical;min-height:100px}
 :focus-visible{outline:2px solid var(--or);outline-offset:2px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -82,7 +82,7 @@ footer{padding:28px 0 90px;border-top:1px solid var(--line);color:var(--mut);fon
   <h2>Syarat pendaftaran</h2>
   <ul>
     <li>Punya akun <b>LINE</b> aktif (grup utama saat ini di sana)</li>
-    <li>Bersedia membagikan nomor <b>WhatsApp</b> (grup admin ada di WA)</li>
+    <li>Bersedia memberikan nomor <b>WhatsApp</b> jika diterima setelah interview (grup admin ada di WA)</li>
     <li>Punya <b>Discord</b> untuk interview singkat</li>
     <li>Tidak ada batas umur</li>
   </ul>
@@ -147,7 +147,7 @@ const STEPS=[
   {n:'usia',l:'Usia',t:'number',r:1,note:'Tidak ada batas umur, usia hanya untuk data. Pendaftar di bawah umur mungkin perlu izin orang tua untuk kegiatan offline.'},
   {n:'kota',l:'Kota domisili',t:'text',r:1,max:60,note:'Relevan untuk kegiatan offline.'},
   {n:'line',l:'ID LINE aktif',t:'text',r:1,max:40,h:'Hasil seleksi dihubungi lewat sini.',note:'Grup utama saat ini di LINE.'},
-  {n:'wa',l:'Nomor WhatsApp',t:'tel',r:1,max:20,h:'Dipakai untuk memasukkanmu ke grup admin kalau lolos.',note:'Data sensitif: di versi asli, batasi hanya pengurus inti yang bisa melihat.'},
+  {n:'wa_ok',l:'Nomor WhatsApp',t:'checks',r:1,all:1,o:['Saya bersedia memberikan nomor WhatsApp jika diterima setelah interview.'],h:'Grup utama admin ada di WhatsApp.',note:'Nomor tidak dikumpulkan di form, baru diminta setelah diterima.'},
   {n:'discord',l:'Username Discord',t:'text',r:1,max:40,h:'Untuk interview singkat.',note:'Dipakai tim untuk mengundang interview.'},
   {n:'medsos',l:'Akun X atau Instagram',t:'text',max:60,note:'Opsional, supaya tidak mengumpulkan data berlebih.'}]},
  {title:'Pertanyaan umum',f:[
@@ -163,7 +163,7 @@ const STEPS=[
   {n:'alasan_divisi',l:'Kenapa divisi itu?',t:'textarea',r:1,min:30,max:400,note:'Satu pertanyaan saja. Pertanyaan teknis pindah ke interview.'},
   {n:'offline',l:'Siap terlibat langsung di kegiatan offline, termasuk kalau butuh waktu dan tenaga lebih?',t:'radio',r:1,o:['Siap','Tergantung jadwal','Belum bisa'],only:DIV[0].n,note:'Hanya muncul untuk Korlap.'},
   {n:'porto',l:'Link portofolio',t:'url',max:300,h:'Opsional. Pastikan link bisa dibuka.',only:[1,2,3,5].map(i=>DIV[i].n),note:'Link, bukan unggah file.'},
-  {n:'setuju',l:'Persetujuan',t:'checks',r:1,all:1,o:['Saya bersedia mengikuti aturan, menjaga privasi internal, dan menjalankan tugas.','Saya punya LINE dan bersedia bergabung di grup utama.','Saya bersedia membagikan nomor WhatsApp untuk grup admin.','Saya punya Discord dan bersedia ikut interview singkat di sana.','Saya setuju data ini dipakai untuk proses seleksi.'],note:'Teks persetujuan data perlu dilengkapi: siapa yang bisa melihat dan berapa lama disimpan.'}]}
+  {n:'setuju',l:'Persetujuan',t:'checks',r:1,all:1,o:['Saya bersedia mengikuti aturan, menjaga privasi internal, dan menjalankan tugas.','Saya punya LINE dan bersedia bergabung di grup utama.','Saya punya Discord dan bersedia ikut interview singkat di sana.','Saya setuju data ini dipakai untuk proses seleksi.'],note:'Teks persetujuan data perlu dilengkapi: siapa yang bisa melihat dan berapa lama disimpan.'}]}
 ];
 const FIELDS=STEPS.flatMap(s=>s.f);
 const KEY='oprec-cavallery-contoh';
@@ -176,10 +176,9 @@ const value=f=>{const v=data[f.n];return Array.isArray(v)?v.join(', '):String(v?
 function problem(f){
   if(!shown(f))return'';
   const v=value(f);
-  if(f.all&&(data[f.n]||[]).length<f.o.length)return'Centang semua untuk lanjut.';
+  if(f.all&&(data[f.n]||[]).length<f.o.length)return f.o.length>1?'Centang semua untuk lanjut.':'Centang untuk lanjut.';
   if(!v)return f.r?'Wajib diisi.':'';
   if(f.n==='usia'&&!(+v>=1&&+v<=99&&Number.isInteger(+v)))return'Isi usia dengan angka yang wajar.';
-  if(f.t==='tel'&&!(/^\+?[\d\s-]+$/.test(v)&&/^\d{9,15}$/.test(v.replace(/\D/g,''))))return'Isi nomor yang benar, contoh 08xxxxxxxxxx.';
   if(f.min&&v.length<f.min)return`Minimal ${f.min} karakter, baru ${v.length}.`;
   if(f.t==='url'&&!/^https?:\/\/\S+\.\S+$/.test(v))return'Link harus diawali http:// atau https://';
   if(f.n==='divisi_alt'&&v===data.divisi)return'Pilih yang beda dari divisi utama.';
