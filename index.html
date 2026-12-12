@@ -104,6 +104,7 @@ footer{padding:28px 0 90px;border-top:1px solid var(--line);color:var(--mut);fon
 <section id="faq">
   <h2>Pertanyaan yang sering muncul</h2>
   <details><summary>Belum punya pengalaman, boleh daftar?</summary><p>Boleh. Yang dilihat juga potensi, kemauan belajar, dan komitmen.</p></details>
+  <details><summary>Ada batas umur?</summary><p>Tidak ada.</p></details>
   <details><summary>Harus kirim portofolio?</summary><p>Tidak wajib. Kalau punya, tempel linknya (Drive, Behance, dan sejenisnya). Pastikan aksesnya bisa dibuka.</p></details>
   <details><summary>Boleh pilih dua divisi?</summary><p>Boleh: satu divisi utama, satu cadangan (opsional).</p></details>
   <details><summary>Pertanyaan teknisnya di mana?</summary><p>Dibahas saat interview, sesuai divisi yang dipilih.</p></details>
@@ -133,7 +134,7 @@ const STEPS=[
  {title:'Data diri',f:[
   {n:'nama',l:'Nama lengkap',t:'text',r:1,max:80,note:'Identitas pendaftar.'},
   {n:'panggilan',l:'Nama panggilan',t:'text',r:1,max:30,note:'Dipakai saat interview dan komunikasi.'},
-  {n:'usia',l:'Usia',t:'number',r:1,note:'BELUM DIPUTUSKAN: batas umur minimal. Perlu diputuskan juga penanganan pendaftar di bawah umur.'},
+  {n:'usia',l:'Usia',t:'number',r:1,note:'Tidak ada batas umur, usia hanya untuk data. Pendaftar di bawah umur mungkin perlu izin orang tua untuk kegiatan offline.'},
   {n:'kota',l:'Kota domisili',t:'text',r:1,max:60,note:'Relevan untuk kegiatan offline.'},
   {n:'line',l:'ID LINE aktif',t:'text',r:1,max:40,h:'Hasil seleksi dihubungi lewat sini.',note:'Satu-satunya kontak wajib.'},
   {n:'medsos',l:'Akun X atau Instagram',t:'text',max:60,note:'Opsional, supaya tidak mengumpulkan data berlebih.'}]},
@@ -165,7 +166,7 @@ function problem(f){
   const v=value(f);
   if(f.all&&(data[f.n]||[]).length<f.o.length)return'Centang semua untuk lanjut.';
   if(!v)return f.r?'Wajib diisi.':'';
-  if(f.n==='usia'&&!(+v>=10&&+v<=80&&Number.isInteger(+v)))return'Isi usia dengan angka yang wajar.';
+  if(f.n==='usia'&&!(+v>=1&&+v<=99&&Number.isInteger(+v)))return'Isi usia dengan angka yang wajar.';
   if(f.min&&v.length<f.min)return`Minimal ${f.min} karakter, baru ${v.length}.`;
   if(f.t==='url'&&!/^https?:\/\/\S+\.\S+$/.test(v))return'Link harus diawali http:// atau https://';
   if(f.n==='divisi_alt'&&v===data.divisi)return'Pilih yang beda dari divisi utama.';
