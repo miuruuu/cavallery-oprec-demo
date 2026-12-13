@@ -215,30 +215,30 @@ footer{padding:28px 0 90px;border-top:1px solid var(--line);color:var(--mut);fon
 const $=s=>document.querySelector(s);
 const el=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==='class')n.className=v;else if(k in n&&typeof v!=='string')n[k]=v;else n.setAttribute(k,v)}n.append(...kids.filter(k=>k!==null&&k!==false));return n};
 
-/* grup -> sub-divisi: n = nama, t = tugas, v = yang dinilai, porto = tampilkan kolom portofolio, offline = tanya kesiapan offline */
+/* grup -> sub-divisi: n = nama, t = tugas, v = yang dinilai, offline = tanya kesiapan offline */
 const DIV=[
  {g:'Lapangan & Event',s:'Kegiatan offline dan dokumentasi',info:'Wajib berdomisili di Jabodetabek, karena sebagian besar event kita dan JKT48 ada di sana.',sub:[
   {n:'Koordinasi Lapangan',t:'Mengoordinasi kegiatan di lapangan, membagi tugas, mengatasi kendala mendadak.',v:'Mau belajar memimpin dan mengatur acara, enak diajak koordinasi, tetap tenang cari solusi',offline:1},
-  {n:'Dokumenter Event',t:'Memotret dan merekam kegiatan, merapikan arsip dokumentasi.',v:'Suka memotret atau merekam, mau ngulik cara menangkap momen, rapi menyimpan file. Alat seadanya juga gapapa',offline:1,porto:1}]},
+  {n:'Dokumenter Event',t:'Memotret dan merekam kegiatan, merapikan arsip dokumentasi.',v:'Suka memotret atau merekam, mau ngulik cara menangkap momen, rapi menyimpan file. Alat seadanya juga gapapa',offline:1}]},
  {g:'Media',s:'Konten dan akun sosial',sub:[
-  {n:'Content Planner',t:'Menyusun jadwal dan ide konten.',v:'Suka cari ide, penasaran sama tren, mau belajar menyusun jadwal konten',porto:1},
-  {n:'Social Media Handler',t:'Memposting konten, membalas interaksi, memantau engagement.',v:'Nyaman ngobrol di medsos, mau belajar gaya bahasa fanbase, bisa diandalkan soal jadwal posting',porto:1},
-  {n:'Copywriter',t:'Menulis caption, berita, dan pengumuman.',v:'Suka menulis, mau terus latihan, terbuka kalau tulisannya dikoreksi',porto:1}]},
+  {n:'Content Planner',t:'Menyusun jadwal dan ide konten.',v:'Suka cari ide, penasaran sama tren, mau belajar menyusun jadwal konten'},
+  {n:'Social Media Handler',t:'Memposting konten, membalas interaksi, memantau engagement.',v:'Nyaman ngobrol di medsos, mau belajar gaya bahasa fanbase, bisa diandalkan soal jadwal posting'},
+  {n:'Copywriter',t:'Menulis caption, berita, dan pengumuman.',v:'Suka menulis, mau terus latihan, terbuka kalau tulisannya dikoreksi'}]},
  {g:'Kreatif',s:'Desain, ilustrasi, dan video',sub:[
-  {n:'Designer Graphic',t:'Ada dua penempatan. Fanbase: poster dan aset visual fanbase. eSports: poster pertandingan, roster, player card.',v:'Tertarik sama desain, mau ngulik tools dan referensi, santai menerima revisi',porto:1},
-  {n:'Artist 2D',t:'Menggambar ilustrasi dan karakter.',v:'Suka menggambar, gaya apa pun boleh, mau terus latihan dan coba hal baru',porto:1},
-  {n:'3D Modeler',t:'Modeling 3D dan animasi. Misalnya pakai Blender, Cinema 4D, atau Roblox Studio.',v:'Penasaran sama 3D atau animasi, lagi ngulik juga boleh, mau berbagi proses dan belajar bareng',porto:1},
-  {n:'Video Editor',t:'Mengedit video pendek dan dokumentasi.',v:'Suka utak-atik video, mau belajar cerita yang enak ditonton. Ngedit di HP juga boleh',porto:1}]},
+  {n:'Designer Graphic',t:'Ada dua penempatan. Fanbase: poster dan aset visual fanbase. eSports: poster pertandingan, roster, player card.',v:'Tertarik sama desain, mau ngulik tools dan referensi, santai menerima revisi'},
+  {n:'Artist 2D',t:'Menggambar ilustrasi dan karakter.',v:'Suka menggambar, gaya apa pun boleh, mau terus latihan dan coba hal baru'},
+  {n:'3D Modeler',t:'Modeling 3D dan animasi. Misalnya pakai Blender, Cinema 4D, atau Roblox Studio.',v:'Penasaran sama 3D atau animasi, lagi ngulik juga boleh, mau berbagi proses dan belajar bareng'},
+  {n:'Video Editor',t:'Mengedit video pendek dan dokumentasi.',v:'Suka utak-atik video, mau belajar cerita yang enak ditonton. Ngedit di HP juga boleh'}]},
  {g:'eSports',s:'Tim dan kegiatan game',sub:[
   {n:'Admin eSports',t:'Mengurus tim, jadwal main, dan turnamen.',v:'Suka dunia game, mau belajar mengurus tim dan turnamen, enak diajak komunikasi'},
-  {n:'Social Media Handler eSports',t:'Mengelola akun eSports: posting jadwal dan hasil pertandingan, membalas interaksi.',v:'Ngikutin atau penasaran sama eSports, mau belajar update cepat dan seru',porto:1}]},
+  {n:'Social Media Handler eSports',t:'Mengelola akun eSports: posting jadwal dan hasil pertandingan, membalas interaksi.',v:'Ngikutin atau penasaran sama eSports, mau belajar update cepat dan seru'}]},
  {g:'Komunitas',s:'Anggota dan hubungan luar',sub:[
   {n:'Humas',t:'Menjadi penghubung dengan fanbase lain, media partner, dan pihak luar.',v:'Ramah, sopan, mau belajar menjalin kenalan dan ngobrol dengan pihak luar'},
   {n:'Moderator',t:'Menjaga grup, menyambut anggota baru, menengahi keributan.',v:'Sabar, mau mendengar dua sisi, mau belajar menengahi dengan adil'}]},
  {g:'Teknologi',s:'Situs dan mini game',sub:[
-  {n:'Web / Developer',t:'Merawat situs, form, dan mini game.',v:'Suka ngoding atau lagi belajar, mau ngulik kalau ada error, hati-hati sama data orang',porto:1}]},
+  {n:'Web / Developer',t:'Merawat situs, form, dan mini game.',v:'Suka ngoding atau lagi belajar, mau ngulik kalau ada error, hati-hati sama data orang'}]},
  {g:'Usulan sendiri',s:'Punya ide peran lain? Ajukan di sini',sub:[
-  {n:'Usulan sendiri',t:'Kamu yang tentukan perannya. Kami terbuka buat yang mau menuangkan kreativitas.',v:'Punya ide dan semangat mencobanya. Belum jago gapapa, kita bisa berkembang bareng',porto:1}]}];
+  {n:'Usulan sendiri',t:'Kamu yang tentukan perannya. Kami terbuka buat yang mau menuangkan kreativitas.',v:'Punya ide dan semangat mencobanya. Belum jago gapapa, kita bisa berkembang bareng'}]}];
 const ROLES=DIV.flatMap(g=>g.sub);
 const OWN='Usulan sendiri';
 const DESIGN='Designer Graphic';
@@ -271,7 +271,7 @@ const STEPS=[
   {n:'alasan_divisi',l:'Kenapa divisi itu?',t:'textarea',r:1,min:30,max:400,note:'Satu pertanyaan saja. Pertanyaan teknis pindah ke interview.'},
   {n:'jabodetabek',l:'Apakah kamu berdomisili di Jabodetabek?',t:'radio',r:1,o:['Ya','Tidak'],only:ROLES.filter(d=>d.offline).map(d=>d.n),alt:1,h:'Wajib untuk peran lapangan.',note:'Jawab Tidak = tidak bisa lanjut dengan peran lapangan. Di versi asli, cek juga di server.'},
   {n:'offline',l:'Siap terlibat langsung di kegiatan offline, termasuk kalau butuh waktu dan tenaga lebih?',t:'radio',r:1,o:['Siap','Tergantung jadwal','Belum bisa'],only:ROLES.filter(d=>d.offline).map(d=>d.n),note:'Hanya untuk peran lapangan.'},
-  {n:'porto',l:'Link portofolio',t:'url',max:300,h:'Opsional. Pastikan link bisa dibuka.',only:ROLES.filter(d=>d.porto).map(d=>d.n),note:'Link, bukan unggah file.'},
+  {n:'porto',l:'Link portofolio',t:'url',max:300,h:'Opsional. Pastikan link bisa dibuka.',note:'Link, bukan unggah file.'},
   {n:'setuju',l:'Persetujuan',t:'checks',r:1,all:1,o:['Saya bersedia mengikuti aturan, menjaga privasi internal, dan menjalankan tugas.','Saya punya LINE dan bersedia bergabung di grup utama.','Saya punya Discord dan bersedia ikut interview singkat di sana.','Saya setuju data ini dipakai untuk proses seleksi.'],note:'Teks persetujuan data perlu dilengkapi: siapa yang bisa melihat dan berapa lama disimpan.'}]}
 ];
 const FIELDS=STEPS.flatMap(s=>s.f);
@@ -396,7 +396,7 @@ function pick(group){
   box.replaceChildren(el('h3',{},group.g),...(group.info?[el('p',{class:'hint'},group.info)]:[]),...group.sub.map(d=>{
     const use=el('button',{type:'button',class:'btn'},d.n===OWN?'Ajukan peran':'Daftar di sini');
     use.onclick=()=>{data.divisi=d.n;step=Math.min(step,2);save();openForm()};
-    return el('div',{class:'sub-role'},el('h4',{},d.n),el('p',{},d.t),el('p',{class:'hint'},`Yang kami lihat: ${d.v}. · Portofolio: ${d.porto?'opsional':'tidak perlu'}`),use);
+    return el('div',{class:'sub-role'},el('h4',{},d.n),el('p',{},d.t),el('p',{class:'hint'},`Yang kami lihat: ${d.v}. · Portofolio: opsional`),use);
   }));
 }
 DIV.forEach(g=>{const b=el('button',{type:'button',class:'card','data-g':g.g,'aria-pressed':'false'},el('b',{},g.g),el('span',{},g.s),el('span',{},g.g===OWN?'Terbuka buat idemu':g.sub.map(d=>d.n).join(' · ')));b.onclick=()=>pick(g);$('#divGrid').append(b)});
