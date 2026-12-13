@@ -215,7 +215,7 @@ const el=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const[
 
 /* grup -> sub-divisi: n = nama, t = tugas, v = yang dinilai, porto = tampilkan kolom portofolio, offline = tanya kesiapan offline */
 const DIV=[
- {g:'Lapangan & Event',s:'Kegiatan offline dan dokumentasi',sub:[
+ {g:'Lapangan & Event',s:'Kegiatan offline dan dokumentasi',info:'Diusahakan berdomisili di Jabodetabek, karena sebagian besar event kita dan JKT48 ada di sana.',sub:[
   {n:'Koordinasi Lapangan',t:'Mengoordinasi kegiatan di lapangan, membagi tugas, mengatasi kendala mendadak.',v:'Kepemimpinan, koordinasi, pemecahan masalah',offline:1},
   {n:'Dokumenter Event',t:'Memotret dan merekam kegiatan, merapikan arsip dokumentasi.',v:'Foto/video, kepekaan momen, kerapian arsip',offline:1,porto:1}]},
  {g:'Media',s:'Konten dan akun sosial',sub:[
@@ -223,13 +223,14 @@ const DIV=[
   {n:'Social Media Handler',t:'Memposting konten, membalas interaksi, memantau engagement.',v:'Komunikasi, ketepatan waktu, menjaga gaya bahasa',porto:1},
   {n:'Copywriter',t:'Menulis caption, berita, dan pengumuman.',v:'Kemampuan menulis, ketelitian, gaya bahasa fanbase',porto:1}]},
  {g:'Kreatif',s:'Desain, ilustrasi, dan video',sub:[
-  {n:'Designer Graphic (Fanbase)',t:'Membuat poster dan aset visual fanbase.',v:'Kemampuan desain, adaptasi brief, revisi',porto:1},
-  {n:'Designer Graphic (eSports)',t:'Poster pertandingan, roster, player card.',v:'Desain, pemahaman esports, konsistensi identitas',porto:1},
-  {n:'Artist 2D / 3D',t:'Membuat ilustrasi atau karakter. Bisa 3D jadi nilai tambah.',v:'Kemampuan gambar, gaya visual, 3D (opsional)',porto:1},
+  {n:'Designer Graphic',t:'Ada dua penempatan. Fanbase: poster dan aset visual fanbase. eSports: poster pertandingan, roster, player card.',v:'Kemampuan desain, adaptasi brief, konsistensi identitas',porto:1},
+  {n:'Artist 2D / 3D Modeler',t:'Ilustrasi 2D, modeling 3D, atau animasi. Misalnya pakai Blender, Cinema 4D, atau Roblox Studio.',v:'Kemampuan gambar atau modeling, gaya visual, animasi',porto:1},
   {n:'Video Editor',t:'Mengedit video pendek dan dokumentasi.',v:'Editing, alur cerita, pemahaman platform',porto:1}]},
  {g:'eSports',s:'Tim dan kegiatan game',sub:[
-  {n:'Admin eSports',t:'Mengurus tim, jadwal main, dan turnamen.',v:'Pengetahuan esports, pengelolaan tim, komunikasi'}]},
- {g:'Komunitas',s:'Menjaga grup dan anggota',sub:[
+  {n:'Admin eSports',t:'Mengurus tim, jadwal main, dan turnamen.',v:'Pengetahuan esports, pengelolaan tim, komunikasi'},
+  {n:'Social Media Handler eSports',t:'Mengelola akun eSports: posting jadwal dan hasil pertandingan, membalas interaksi.',v:'Komunikasi, kecepatan update, pemahaman esports',porto:1}]},
+ {g:'Komunitas',s:'Anggota dan hubungan luar',sub:[
+  {n:'Humas',t:'Menjadi penghubung dengan fanbase lain, media partner, dan pihak luar.',v:'Komunikasi, etika, negosiasi'},
   {n:'Moderator',t:'Menjaga grup, menyambut anggota baru, menengahi keributan.',v:'Kesabaran, sikap netral, komunikasi'}]},
  {g:'Teknologi',s:'Situs dan mini game',sub:[
   {n:'Web / Developer',t:'Merawat situs, form, dan mini game.',v:'Kemampuan teknis, pemecahan masalah, keamanan data',porto:1}]},
@@ -237,6 +238,7 @@ const DIV=[
   {n:'Usulan sendiri',t:'Kamu yang tentukan perannya. Kami terbuka buat yang mau menuangkan kreativitas.',v:'Ide, manfaat untuk Cavallery, kesiapan menjalankan',porto:1}]}];
 const ROLES=DIV.flatMap(g=>g.sub);
 const OWN='Usulan sendiri';
+const DESIGN='Designer Graphic';
 const FLOW=[['Daftar online','Isi form. Catat nomor pendaftaranmu.'],['Seleksi administrasi','Tim memeriksa kelengkapan dan jawaban form.'],['Interview','Interview singkat lewat Discord: pertanyaan umum, teknis, dan studi kasus sesuai divisi.'],['Evaluasi akhir','Interviewer menilai dengan rubrik yang sama, lalu dibahas bersama.'],['Pengumuman','Jadwal dan cara pengumuman: belum ditentukan.'],['Onboarding','Kenalan struktur tim, cara kerja, aturan, dan tugas divisi.']];
 
 /* n = nama field, l = label, t = tipe, r = wajib, note = catatan tim */
@@ -259,11 +261,12 @@ const STEPS=[
   {n:'jam_minggu',l:'Perkiraan waktu untuk Cavallery per minggu',t:'radio',r:1,o:['Di bawah 3 jam','3–7 jam','8–14 jam','15 jam ke atas'],note:'Menilai komitmen secara terukur.'}]},
  {title:'Bagian B: Divisi',f:[
   {n:'divisi',l:'Divisi utama',t:'select',r:1,note:'Menentukan materi interview.'},
+  {n:'penempatan',l:'Penempatan Designer Graphic',t:'radio',r:1,o:['Fanbase','eSports'],only:DESIGN,alt:1,note:'Satu peran, dua penempatan.'},
   {n:'usulan_nama',l:'Nama peran atau divisi yang kamu usulkan',t:'text',r:1,max:60,only:OWN,note:'Muncul kalau pilih Usulan sendiri.'},
   {n:'usulan_ide',l:'Apa yang mau kamu kerjakan, dan apa manfaatnya buat Cavallery?',t:'textarea',r:1,min:40,max:600,only:OWN,note:'Bahan penilaian usulan. Tim memutuskan apakah peran ini dibuka.'},
   {n:'divisi_alt',l:'Divisi cadangan',t:'select',h:'Harus beda dari divisi utama.',note:'Opsional.'},
   {n:'alasan_divisi',l:'Kenapa divisi itu?',t:'textarea',r:1,min:30,max:400,note:'Satu pertanyaan saja. Pertanyaan teknis pindah ke interview.'},
-  {n:'offline',l:'Siap terlibat langsung di kegiatan offline, termasuk kalau butuh waktu dan tenaga lebih?',t:'radio',r:1,o:['Siap','Tergantung jadwal','Belum bisa'],only:ROLES.filter(d=>d.offline).map(d=>d.n),note:'Hanya untuk peran lapangan.'},
+  {n:'offline',l:'Siap terlibat langsung di kegiatan offline, termasuk kalau butuh waktu dan tenaga lebih?',t:'radio',r:1,o:['Siap','Tergantung jadwal','Belum bisa'],only:ROLES.filter(d=>d.offline).map(d=>d.n),h:'Peran lapangan diusahakan berdomisili di Jabodetabek.',note:'Hanya untuk peran lapangan. Domisili tidak memblokir pendaftaran.'},
   {n:'porto',l:'Link portofolio',t:'url',max:300,h:'Opsional. Pastikan link bisa dibuka.',only:ROLES.filter(d=>d.porto).map(d=>d.n),note:'Link, bukan unggah file.'},
   {n:'setuju',l:'Persetujuan',t:'checks',r:1,all:1,o:['Saya bersedia mengikuti aturan, menjaga privasi internal, dan menjalankan tugas.','Saya punya LINE dan bersedia bergabung di grup utama.','Saya punya Discord dan bersedia ikut interview singkat di sana.','Saya setuju data ini dipakai untuk proses seleksi.'],note:'Teks persetujuan data perlu dilengkapi: siapa yang bisa melihat dan berapa lama disimpan.'}]}
 ];
@@ -275,7 +278,7 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');data=s.data||{};step=rea
 for(const k of ['divisi','divisi_alt'])if(data[k]&&!ROLES.some(d=>d.n===data[k])){delete data[k];step=reached=Math.min(step,2)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({data,step}))}catch{}};
 
-const shown=f=>!f.only||[].concat(f.only).includes(data.divisi);
+const shown=f=>!f.only||[].concat(f.only).some(r=>r===data.divisi||(f.alt&&r===data.divisi_alt));
 const value=f=>{const v=data[f.n];return Array.isArray(v)?v.join(', '):String(v??'').trim()};
 function problem(f){
   if(!shown(f))return'';
@@ -324,7 +327,7 @@ function mark(f,box){const p=problem(f);box.classList.toggle('bad',!!p);box.quer
 function update(f,box){
   count(f,box);
   if(box.classList.contains('bad'))mark(f,box);
-  if(f.n==='divisi'){FIELDS.forEach(x=>{const b=$(`[data-n="${x.n}"]`);if(b&&x.only)b.hidden=!shown(x)});pick(groupOf(data.divisi))}
+  if(f.n==='divisi'||f.n==='divisi_alt'){FIELDS.forEach(x=>{const b=$(`[data-n="${x.n}"]`);if(b&&x.only)b.hidden=!shown(x)});pick(groupOf(data.divisi))}
   progress();
 }
 function progress(){
@@ -385,7 +388,7 @@ const groupOf=role=>DIV.find(g=>g.sub.some(d=>d.n===role));
 function pick(group){
   document.querySelectorAll('#divGrid button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===group?.g)));
   const box=$('#divDetail');box.hidden=!group;if(!group)return;
-  box.replaceChildren(el('h3',{},group.g),...group.sub.map(d=>{
+  box.replaceChildren(el('h3',{},group.g),...(group.info?[el('p',{class:'hint'},group.info)]:[]),...group.sub.map(d=>{
     const use=el('button',{type:'button',class:'btn'},d.n===OWN?'Ajukan peran':'Daftar di sini');
     use.onclick=()=>{data.divisi=d.n;step=Math.min(step,2);save();openForm()};
     return el('div',{class:'sub-role'},el('h4',{},d.n),el('p',{},d.t),el('p',{class:'hint'},`Dinilai: ${d.v} · Portofolio: ${d.porto?'opsional':'tidak perlu'}`),use);
