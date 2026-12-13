@@ -218,27 +218,27 @@ const el=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const[
 /* grup -> sub-divisi: n = nama, t = tugas, v = yang dinilai, porto = tampilkan kolom portofolio, offline = tanya kesiapan offline */
 const DIV=[
  {g:'Lapangan & Event',s:'Kegiatan offline dan dokumentasi',info:'Wajib berdomisili di Jabodetabek, karena sebagian besar event kita dan JKT48 ada di sana.',sub:[
-  {n:'Koordinasi Lapangan',t:'Mengoordinasi kegiatan di lapangan, membagi tugas, mengatasi kendala mendadak.',v:'Kepemimpinan, koordinasi, pemecahan masalah',offline:1},
-  {n:'Dokumenter Event',t:'Memotret dan merekam kegiatan, merapikan arsip dokumentasi.',v:'Foto/video, kepekaan momen, kerapian arsip',offline:1,porto:1}]},
+  {n:'Koordinasi Lapangan',t:'Mengoordinasi kegiatan di lapangan, membagi tugas, mengatasi kendala mendadak.',v:'Mau belajar memimpin dan mengatur acara, enak diajak koordinasi, tetap tenang cari solusi',offline:1},
+  {n:'Dokumenter Event',t:'Memotret dan merekam kegiatan, merapikan arsip dokumentasi.',v:'Suka memotret atau merekam, mau ngulik cara menangkap momen, rapi menyimpan file. Alat seadanya juga gapapa',offline:1,porto:1}]},
  {g:'Media',s:'Konten dan akun sosial',sub:[
-  {n:'Content Planner',t:'Menyusun jadwal dan ide konten.',v:'Perencanaan, kreativitas, pemahaman tren',porto:1},
-  {n:'Social Media Handler',t:'Memposting konten, membalas interaksi, memantau engagement.',v:'Komunikasi, ketepatan waktu, menjaga gaya bahasa',porto:1},
-  {n:'Copywriter',t:'Menulis caption, berita, dan pengumuman.',v:'Kemampuan menulis, ketelitian, gaya bahasa fanbase',porto:1}]},
+  {n:'Content Planner',t:'Menyusun jadwal dan ide konten.',v:'Suka cari ide, penasaran sama tren, mau belajar menyusun jadwal konten',porto:1},
+  {n:'Social Media Handler',t:'Memposting konten, membalas interaksi, memantau engagement.',v:'Nyaman ngobrol di medsos, mau belajar gaya bahasa fanbase, bisa diandalkan soal jadwal posting',porto:1},
+  {n:'Copywriter',t:'Menulis caption, berita, dan pengumuman.',v:'Suka menulis, mau terus latihan, terbuka kalau tulisannya dikoreksi',porto:1}]},
  {g:'Kreatif',s:'Desain, ilustrasi, dan video',sub:[
-  {n:'Designer Graphic',t:'Ada dua penempatan. Fanbase: poster dan aset visual fanbase. eSports: poster pertandingan, roster, player card.',v:'Kemampuan desain, adaptasi brief, konsistensi identitas',porto:1},
-  {n:'Artist 2D',t:'Menggambar ilustrasi dan karakter.',v:'Kemampuan gambar, gaya visual, komposisi',porto:1},
-  {n:'3D Modeler',t:'Modeling 3D dan animasi. Misalnya pakai Blender, Cinema 4D, atau Roblox Studio.',v:'Kemampuan modeling, animasi, penguasaan tools',porto:1},
-  {n:'Video Editor',t:'Mengedit video pendek dan dokumentasi.',v:'Editing, alur cerita, pemahaman platform',porto:1}]},
+  {n:'Designer Graphic',t:'Ada dua penempatan. Fanbase: poster dan aset visual fanbase. eSports: poster pertandingan, roster, player card.',v:'Tertarik sama desain, mau ngulik tools dan referensi, santai menerima revisi',porto:1},
+  {n:'Artist 2D',t:'Menggambar ilustrasi dan karakter.',v:'Suka menggambar, gaya apa pun boleh, mau terus latihan dan coba hal baru',porto:1},
+  {n:'3D Modeler',t:'Modeling 3D dan animasi. Misalnya pakai Blender, Cinema 4D, atau Roblox Studio.',v:'Penasaran sama 3D atau animasi, lagi ngulik juga boleh, mau berbagi proses dan belajar bareng',porto:1},
+  {n:'Video Editor',t:'Mengedit video pendek dan dokumentasi.',v:'Suka utak-atik video, mau belajar cerita yang enak ditonton. Ngedit di HP juga boleh',porto:1}]},
  {g:'eSports',s:'Tim dan kegiatan game',sub:[
-  {n:'Admin eSports',t:'Mengurus tim, jadwal main, dan turnamen.',v:'Pengetahuan esports, pengelolaan tim, komunikasi'},
-  {n:'Social Media Handler eSports',t:'Mengelola akun eSports: posting jadwal dan hasil pertandingan, membalas interaksi.',v:'Komunikasi, kecepatan update, pemahaman esports',porto:1}]},
+  {n:'Admin eSports',t:'Mengurus tim, jadwal main, dan turnamen.',v:'Suka dunia game, mau belajar mengurus tim dan turnamen, enak diajak komunikasi'},
+  {n:'Social Media Handler eSports',t:'Mengelola akun eSports: posting jadwal dan hasil pertandingan, membalas interaksi.',v:'Ngikutin atau penasaran sama eSports, mau belajar update cepat dan seru',porto:1}]},
  {g:'Komunitas',s:'Anggota dan hubungan luar',sub:[
-  {n:'Humas',t:'Menjadi penghubung dengan fanbase lain, media partner, dan pihak luar.',v:'Komunikasi, etika, negosiasi'},
-  {n:'Moderator',t:'Menjaga grup, menyambut anggota baru, menengahi keributan.',v:'Kesabaran, sikap netral, komunikasi'}]},
+  {n:'Humas',t:'Menjadi penghubung dengan fanbase lain, media partner, dan pihak luar.',v:'Ramah, sopan, mau belajar menjalin kenalan dan ngobrol dengan pihak luar'},
+  {n:'Moderator',t:'Menjaga grup, menyambut anggota baru, menengahi keributan.',v:'Sabar, mau mendengar dua sisi, mau belajar menengahi dengan adil'}]},
  {g:'Teknologi',s:'Situs dan mini game',sub:[
-  {n:'Web / Developer',t:'Merawat situs, form, dan mini game.',v:'Kemampuan teknis, pemecahan masalah, keamanan data',porto:1}]},
+  {n:'Web / Developer',t:'Merawat situs, form, dan mini game.',v:'Suka ngoding atau lagi belajar, mau ngulik kalau ada error, hati-hati sama data orang',porto:1}]},
  {g:'Usulan sendiri',s:'Punya ide peran lain? Ajukan di sini',sub:[
-  {n:'Usulan sendiri',t:'Kamu yang tentukan perannya. Kami terbuka buat yang mau menuangkan kreativitas.',v:'Ide, manfaat untuk Cavallery, kesiapan menjalankan',porto:1}]}];
+  {n:'Usulan sendiri',t:'Kamu yang tentukan perannya. Kami terbuka buat yang mau menuangkan kreativitas.',v:'Punya ide dan semangat mencobanya. Belum jago gapapa, kita bisa berkembang bareng',porto:1}]}];
 const ROLES=DIV.flatMap(g=>g.sub);
 const OWN='Usulan sendiri';
 const DESIGN='Designer Graphic';
@@ -396,7 +396,7 @@ function pick(group){
   box.replaceChildren(el('h3',{},group.g),...(group.info?[el('p',{class:'hint'},group.info)]:[]),...group.sub.map(d=>{
     const use=el('button',{type:'button',class:'btn'},d.n===OWN?'Ajukan peran':'Daftar di sini');
     use.onclick=()=>{data.divisi=d.n;step=Math.min(step,2);save();openForm()};
-    return el('div',{class:'sub-role'},el('h4',{},d.n),el('p',{},d.t),el('p',{class:'hint'},`Dinilai: ${d.v} · Portofolio: ${d.porto?'opsional':'tidak perlu'}`),use);
+    return el('div',{class:'sub-role'},el('h4',{},d.n),el('p',{},d.t),el('p',{class:'hint'},`Yang kami lihat: ${d.v}. · Portofolio: ${d.porto?'opsional':'tidak perlu'}`),use);
   }));
 }
 DIV.forEach(g=>{const b=el('button',{type:'button',class:'card','data-g':g.g,'aria-pressed':'false'},el('b',{},g.g),el('span',{},g.s),el('span',{},g.g===OWN?'Terbuka buat idemu':g.sub.map(d=>d.n).join(' · ')));b.onclick=()=>pick(g);$('#divGrid').append(b)});
