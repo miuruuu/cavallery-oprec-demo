@@ -156,10 +156,10 @@ footer{padding:28px 0 90px;border-top:1px solid var(--line);color:var(--mut);fon
 <section id="syarat">
   <h2>Syarat pendaftaran</h2>
   <ul>
-    <li>Punya akun <b>LINE</b> aktif (grup utama saat ini di sana)</li>
-    <li>Bersedia memberikan nomor <b>WhatsApp</b> jika diterima setelah interview (grup admin ada di WA)</li>
-    <li>Punya <b>Discord</b> untuk interview singkat</li>
-    <li>Tidak ada batas umur</li>
+    <li>Punya akun <b>LINE</b> aktif, karena grup utama Cavallery saat ini ada di sana.</li>
+    <li>Punya <b>Discord</b>. Dipakai untuk interview singkat, dan di sana juga tempat komunitas kita ngobrol bareng.</li>
+    <li>Bersedia memberikan nomor <b>WhatsApp</b> kalau diterima setelah interview, untuk masuk grup admin.</li>
+    <li>Terbuka untuk semua umur.</li>
   </ul>
 </section>
 
@@ -247,8 +247,8 @@ const STEPS=[
   {n:'usia',l:'Usia',t:'number',r:1,note:'Tidak ada batas umur, usia hanya untuk data. Pendaftar di bawah umur mungkin perlu izin orang tua untuk kegiatan offline.'},
   {n:'kota',l:'Kota domisili',t:'text',r:1,max:60,note:'Relevan untuk kegiatan offline.'},
   {n:'line',l:'ID LINE aktif',t:'text',r:1,max:40,h:'Hasil seleksi dihubungi lewat sini.',note:'Grup utama saat ini di LINE.'},
-  {n:'wa_ok',l:'Nomor WhatsApp',t:'checks',r:1,all:1,o:['Saya bersedia memberikan nomor WhatsApp jika diterima setelah interview.'],h:'Grup utama admin ada di WhatsApp.',note:'Nomor tidak dikumpulkan di form, baru diminta setelah diterima.'},
-  {n:'discord',l:'Username Discord',t:'text',r:1,max:40,h:'Untuk interview singkat.',note:'Dipakai tim untuk mengundang interview.'},
+  {n:'wa_ok',l:'Nomor WhatsApp',t:'checks',r:1,all:1,o:['Saya bersedia memberikan nomor WhatsApp jika diterima setelah interview.'],h:'Grup admin ada di WhatsApp.',note:'Nomor tidak dikumpulkan di form, baru diminta setelah diterima.'},
+  {n:'discord',l:'Username Discord',t:'text',r:1,max:40,h:'Untuk interview singkat, sekaligus tempat komunitas ngobrol.',note:'Dipakai tim untuk mengundang interview.'},
   {n:'medsos',l:'Akun X atau Instagram',t:'text',max:60,note:'Opsional, supaya tidak mengumpulkan data berlebih.'}]},
  {title:'Bagian A: Pertanyaan Umum',f:[
   {n:'motivasi',l:'Kenapa mau jadi admin Cavallery, dan apa yang ingin kamu bawa?',t:'textarea',r:1,min:50,max:600,note:'Menilai motivasi dan kontribusi. Gabungan pertanyaan lama no. 1 dan 5.'},
