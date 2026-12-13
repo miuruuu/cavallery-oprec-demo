@@ -85,6 +85,9 @@ ol.flow{list-style:none;padding:0;margin-top:18px}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:8px}
 summary{cursor:pointer;font-weight:600}
 details p{color:var(--mut);margin-top:8px;font-size:.92rem}
+.fq{margin-top:22px;color:var(--or);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em}
+details[open]{border-color:var(--or)}
+details p b{color:var(--fg)}
 .bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0 8px}
 .bar i{display:block;height:100%;background:var(--or);transition:width .25s}
 .field{margin-bottom:20px}
@@ -188,14 +191,25 @@ footer{padding:28px 0 90px;border-top:1px solid var(--line);color:var(--mut);fon
 
 <section id="faq">
   <h2>Pertanyaan yang sering muncul</h2>
-  <details><summary>Belum punya pengalaman, boleh daftar?</summary><p>Boleh. Yang dilihat juga potensi, kemauan belajar, dan komitmen.</p></details>
-  <details><summary>Ada batas umur?</summary><p>Tidak ada.</p></details>
-  <details><summary>Saya di luar Jabodetabek, bisa daftar?</summary><p>Bisa, kecuali untuk Koordinasi Lapangan dan Dokumenter Event.</p></details>
-  <details><summary>Harus kirim portofolio?</summary><p>Tidak wajib. Kalau punya, tempel linknya (Drive, Behance, dan sejenisnya). Pastikan aksesnya bisa dibuka.</p></details>
-  <details><summary>Boleh pilih dua divisi?</summary><p>Boleh: satu divisi utama, satu cadangan (opsional).</p></details>
-  <details><summary>Peran yang saya mau tidak ada di daftar?</summary><p>Pilih <b>Usulan sendiri</b>, lalu ceritakan idemu.</p></details>
-  <details><summary>Pertanyaan teknisnya di mana?</summary><p>Dibahas saat interview, sesuai divisi yang dipilih.</p></details>
-  <details><summary>Datanya dipakai buat apa?</summary><p>Hanya untuk proses seleksi. Di halaman contoh ini isianmu tidak dikirim, cuma tersimpan di browsermu sendiri.</p></details>
+  <p class="sub">Ketuk pertanyaan untuk lihat jawabannya.</p>
+  <h3 class="fq">Sebelum daftar</h3>
+  <details><summary>Belum punya pengalaman, boleh daftar?</summary><p>Boleh banget. Yang kami lihat adalah kemauan belajar, komitmen, dan enak diajak kerja bareng. Yang baru mulai ngulik juga diterima daftar, dan pengalaman sebelumnya tidak wajib.</p></details>
+  <details><summary>Ada batas umur?</summary><p>Tidak ada, terbuka untuk semua umur.</p></details>
+  <details><summary>Saya di luar Jabodetabek, bisa daftar?</summary><p>Bisa. Pengecualiannya <b>Koordinasi Lapangan</b> dan <b>Dokumenter Event</b>, yang wajib berdomisili di Jabodetabek karena sebagian besar event ada di sana.</p></details>
+  <details><summary>Apa saja yang perlu disiapkan?</summary><p><b>LINE</b> aktif (grup utama), <b>Discord</b> (interview singkat dan tempat ngobrol komunitas), dan kesediaan memberikan nomor <b>WhatsApp</b> kalau diterima. Kalau punya portofolio, siapkan linknya.</p></details>
+  <h3 class="fq">Soal divisi</h3>
+  <details><summary>Boleh pilih dua divisi?</summary><p>Boleh: satu divisi utama (wajib) dan satu cadangan (opsional). Keduanya harus berbeda.</p></details>
+  <details><summary>Designer Graphic itu untuk fanbase atau eSports?</summary><p>Perannya satu, penempatannya dua. Di form kamu pilih mau ditempatkan di Fanbase atau eSports.</p></details>
+  <details><summary>Peran yang saya mau tidak ada di daftar?</summary><p>Pilih <b>Usulan sendiri</b>, lalu ceritakan peran yang kamu mau, apa yang akan dikerjakan, dan manfaatnya buat Cavallery. Kami terbuka buat idemu.</p></details>
+  <details><summary>Harus kirim portofolio?</summary><p>Tidak wajib, di semua divisi. Kalau punya, tempel linknya (Drive, Behance, dan sejenisnya) dan pastikan aksesnya bisa dibuka. Karya latihan juga boleh.</p></details>
+  <h3 class="fq">Mengisi form</h3>
+  <details><summary>Berapa lama mengisinya?</summary><p>Sekitar 5–10 menit, terdiri dari data diri, pertanyaan umum, pilihan divisi, lalu halaman tinjau sebelum kirim.</p></details>
+  <details><summary>Kalau belum selesai, isian hilang?</summary><p>Tidak. Draf tersimpan otomatis di browser yang kamu pakai, selama data browser tidak dihapus. Kalau pakai perangkat bersama, tekan <b>Hapus draf</b> setelah selesai.</p></details>
+  <h3 class="fq">Setelah daftar</h3>
+  <details><summary>Interview-nya seperti apa?</summary><p>Ngobrol singkat lewat Discord. Ada pertanyaan umum, hal teknis sesuai divisi, dan contoh situasi. Santai saja, ceritakan apa adanya.</p></details>
+  <details><summary>Bagaimana tahu kalau diterima?</summary><p>Yang diterima akan kami chat pribadi lewat LINE. Jadwal pengumumannya menyusul.</p></details>
+  <details><summary>Kapan nomor WhatsApp diminta?</summary><p>Hanya setelah kamu diterima, lewat chat pribadi di LINE, untuk masuk grup admin. Form ini tidak meminta nomormu.</p></details>
+  <details><summary>Datanya dipakai buat apa?</summary><p>Hanya untuk proses seleksi. Di halaman contoh ini isianmu tidak dikirim ke mana pun, cuma tersimpan di browsermu sendiri.</p></details>
 </section>
 
 <footer>Contoh sementara untuk diskusi tim admin dan developer. Bukan situs resmi Cavallery atau JKT48; form yang resmi ada di situs Cavallery.</footer>
