@@ -160,6 +160,7 @@ footer{padding:28px 0 90px;border-top:1px solid var(--line);color:var(--mut);fon
     <li>Punya <b>Discord</b>. Dipakai untuk interview singkat, dan di sana juga tempat komunitas kita ngobrol bareng.</li>
     <li>Bersedia memberikan nomor <b>WhatsApp</b> kalau diterima setelah interview, untuk masuk grup admin.</li>
     <li>Terbuka untuk semua umur.</li>
+    <li>Khusus Koordinasi Lapangan dan Dokumenter Event: berdomisili di <b>Jabodetabek</b>.</li>
   </ul>
 </section>
 
@@ -181,6 +182,7 @@ footer{padding:28px 0 90px;border-top:1px solid var(--line);color:var(--mut);fon
   <h2>Pertanyaan yang sering muncul</h2>
   <details><summary>Belum punya pengalaman, boleh daftar?</summary><p>Boleh. Yang dilihat juga potensi, kemauan belajar, dan komitmen.</p></details>
   <details><summary>Ada batas umur?</summary><p>Tidak ada.</p></details>
+  <details><summary>Saya di luar Jabodetabek, bisa daftar?</summary><p>Bisa, kecuali untuk Koordinasi Lapangan dan Dokumenter Event.</p></details>
   <details><summary>Harus kirim portofolio?</summary><p>Tidak wajib. Kalau punya, tempel linknya (Drive, Behance, dan sejenisnya). Pastikan aksesnya bisa dibuka.</p></details>
   <details><summary>Boleh pilih dua divisi?</summary><p>Boleh: satu divisi utama, satu cadangan (opsional).</p></details>
   <details><summary>Peran yang saya mau tidak ada di daftar?</summary><p>Pilih <b>Usulan sendiri</b>, lalu ceritakan idemu.</p></details>
@@ -215,7 +217,7 @@ const el=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const[
 
 /* grup -> sub-divisi: n = nama, t = tugas, v = yang dinilai, porto = tampilkan kolom portofolio, offline = tanya kesiapan offline */
 const DIV=[
- {g:'Lapangan & Event',s:'Kegiatan offline dan dokumentasi',info:'Diusahakan berdomisili di Jabodetabek, karena sebagian besar event kita dan JKT48 ada di sana.',sub:[
+ {g:'Lapangan & Event',s:'Kegiatan offline dan dokumentasi',info:'Wajib berdomisili di Jabodetabek, karena sebagian besar event kita dan JKT48 ada di sana.',sub:[
   {n:'Koordinasi Lapangan',t:'Mengoordinasi kegiatan di lapangan, membagi tugas, mengatasi kendala mendadak.',v:'Kepemimpinan, koordinasi, pemecahan masalah',offline:1},
   {n:'Dokumenter Event',t:'Memotret dan merekam kegiatan, merapikan arsip dokumentasi.',v:'Foto/video, kepekaan momen, kerapian arsip',offline:1,porto:1}]},
  {g:'Media',s:'Konten dan akun sosial',sub:[
@@ -266,7 +268,8 @@ const STEPS=[
   {n:'usulan_ide',l:'Apa yang mau kamu kerjakan, dan apa manfaatnya buat Cavallery?',t:'textarea',r:1,min:40,max:600,only:OWN,note:'Bahan penilaian usulan. Tim memutuskan apakah peran ini dibuka.'},
   {n:'divisi_alt',l:'Divisi cadangan',t:'select',h:'Harus beda dari divisi utama.',note:'Opsional.'},
   {n:'alasan_divisi',l:'Kenapa divisi itu?',t:'textarea',r:1,min:30,max:400,note:'Satu pertanyaan saja. Pertanyaan teknis pindah ke interview.'},
-  {n:'offline',l:'Siap terlibat langsung di kegiatan offline, termasuk kalau butuh waktu dan tenaga lebih?',t:'radio',r:1,o:['Siap','Tergantung jadwal','Belum bisa'],only:ROLES.filter(d=>d.offline).map(d=>d.n),h:'Peran lapangan diusahakan berdomisili di Jabodetabek.',note:'Hanya untuk peran lapangan. Domisili tidak memblokir pendaftaran.'},
+  {n:'jabodetabek',l:'Apakah kamu berdomisili di Jabodetabek?',t:'radio',r:1,o:['Ya','Tidak'],only:ROLES.filter(d=>d.offline).map(d=>d.n),alt:1,h:'Wajib untuk peran lapangan.',note:'Jawab Tidak = tidak bisa lanjut dengan peran lapangan. Di versi asli, cek juga di server.'},
+  {n:'offline',l:'Siap terlibat langsung di kegiatan offline, termasuk kalau butuh waktu dan tenaga lebih?',t:'radio',r:1,o:['Siap','Tergantung jadwal','Belum bisa'],only:ROLES.filter(d=>d.offline).map(d=>d.n),note:'Hanya untuk peran lapangan.'},
   {n:'porto',l:'Link portofolio',t:'url',max:300,h:'Opsional. Pastikan link bisa dibuka.',only:ROLES.filter(d=>d.porto).map(d=>d.n),note:'Link, bukan unggah file.'},
   {n:'setuju',l:'Persetujuan',t:'checks',r:1,all:1,o:['Saya bersedia mengikuti aturan, menjaga privasi internal, dan menjalankan tugas.','Saya punya LINE dan bersedia bergabung di grup utama.','Saya punya Discord dan bersedia ikut interview singkat di sana.','Saya setuju data ini dipakai untuk proses seleksi.'],note:'Teks persetujuan data perlu dilengkapi: siapa yang bisa melihat dan berapa lama disimpan.'}]}
 ];
@@ -285,6 +288,7 @@ function problem(f){
   const v=value(f);
   if(f.all&&(data[f.n]||[]).length<f.o.length)return f.o.length>1?'Centang semua untuk lanjut.':'Centang untuk lanjut.';
   if(!v)return f.r?'Wajib diisi.':'';
+  if(f.n==='jabodetabek'&&v==='Tidak')return'Maaf, peran lapangan hanya untuk domisili Jabodetabek. Ganti divisi utama atau cadangan yang termasuk peran lapangan.';
   if(f.n==='usia'&&!(+v>=1&&+v<=99&&Number.isInteger(+v)))return'Isi usia dengan angka yang wajar.';
   if(f.min&&v.length<f.min)return`Minimal ${f.min} karakter, baru ${v.length}.`;
   if(f.t==='url'&&!/^https?:\/\/\S+\.\S+$/.test(v))return'Link harus diawali http:// atau https://';
@@ -326,7 +330,7 @@ function count(f,box){if(f.t==='textarea')box.querySelector('.count').textConten
 function mark(f,box){const p=problem(f);box.classList.toggle('bad',!!p);box.querySelector('.err').textContent=p;return p}
 function update(f,box){
   count(f,box);
-  if(box.classList.contains('bad'))mark(f,box);
+  if(box.classList.contains('bad')||f.n==='jabodetabek')mark(f,box);
   if(f.n==='divisi'||f.n==='divisi_alt'){FIELDS.forEach(x=>{const b=$(`[data-n="${x.n}"]`);if(b&&x.only)b.hidden=!shown(x)});pick(groupOf(data.divisi))}
   progress();
 }
