@@ -144,7 +144,7 @@ footer{padding:28px 0 90px;border-top:1px solid var(--line);color:var(--mut);fon
   <article class="role">
     <div class="role-top"><i>🛡</i><span class="status open">● Dibuka</span></div>
     <h3>Join Admin Pengurus Cavallery 2026</h3>
-    <p>Pendaftaran resmi pengurus/admin Cavallery: koordinator lapangan, humas, desain, tim operasional, E-Sport, IT, atau usulanmu sendiri.</p>
+    <p>Pendaftaran resmi pengurus/admin Cavallery: lapangan &amp; event, humas, desain, media &amp; konten, esports, web &amp; IT, atau usulanmu sendiri.</p>
     <div class="perks"><b>Keuntungan / Benefit:</b><ul><li>Menjadi bagian dari perjalanan kepengurusan Cavallery</li><li>Pengembangan skill sesuai posisi</li><li>Berkolaborasi, membangun networking, dan ruang berkreasi</li></ul></div>
     <button type="button" class="btn" id="open">Daftar Sekarang →</button>
   </article>
@@ -171,7 +171,7 @@ footer{padding:28px 0 90px;border-top:1px solid var(--line);color:var(--mut);fon
     <li>Punya <b>Discord</b>. Dipakai untuk interview singkat, dan di sana juga tempat komunitas kita ngobrol bareng.</li>
     <li>Bersedia memberikan nomor <b>WhatsApp</b> kalau diterima setelah interview, untuk masuk grup admin.</li>
     <li>Terbuka untuk semua umur.</li>
-    <li>Khusus Koordinasi Lapangan dan Dokumenter Event: berdomisili di <b>Jabodetabek</b>.</li>
+    <li>Khusus Koordinator Lapangan dan Dokumentasi Acara: berdomisili di <b>Jabodetabek</b>.</li>
   </ul>
 </section>
 
@@ -195,11 +195,11 @@ footer{padding:28px 0 90px;border-top:1px solid var(--line);color:var(--mut);fon
   <h3 class="fq">Sebelum daftar</h3>
   <details><summary>Belum punya pengalaman, boleh daftar?</summary><p>Boleh banget. Yang kami lihat adalah kemauan belajar, komitmen, dan enak diajak kerja bareng. Yang baru mulai ngulik juga diterima daftar, dan pengalaman sebelumnya tidak wajib.</p></details>
   <details><summary>Ada batas umur?</summary><p>Tidak ada, terbuka untuk semua umur.</p></details>
-  <details><summary>Saya di luar Jabodetabek, bisa daftar?</summary><p>Bisa. Pengecualiannya <b>Koordinasi Lapangan</b> dan <b>Dokumenter Event</b>, yang wajib berdomisili di Jabodetabek karena sebagian besar event ada di sana.</p></details>
+  <details><summary>Saya di luar Jabodetabek, bisa daftar?</summary><p>Bisa. Pengecualiannya <b>Koordinator Lapangan</b> dan <b>Dokumentasi Acara</b>, yang wajib berdomisili di Jabodetabek karena sebagian besar event ada di sana.</p></details>
   <details><summary>Apa saja yang perlu disiapkan?</summary><p><b>LINE</b> aktif (grup utama), <b>Discord</b> (interview singkat dan tempat ngobrol komunitas), dan kesediaan memberikan nomor <b>WhatsApp</b> kalau diterima. Kalau punya portofolio, siapkan linknya.</p></details>
   <h3 class="fq">Soal divisi</h3>
   <details><summary>Boleh pilih dua divisi?</summary><p>Boleh: satu divisi utama (wajib) dan satu cadangan (opsional). Keduanya harus berbeda.</p></details>
-  <details><summary>Designer Graphic itu untuk fanbase atau eSports?</summary><p>Perannya satu, penempatannya dua. Di form kamu pilih mau ditempatkan di Fanbase atau eSports.</p></details>
+  <details><summary>Desainer Grafis itu untuk fanbase atau Esports?</summary><p>Perannya satu, penempatannya dua. Di form kamu pilih mau ditempatkan di Fanbase atau Esports.</p></details>
   <details><summary>Peran yang saya mau tidak ada di daftar?</summary><p>Pilih <b>Usulan sendiri</b>, lalu ceritakan peran yang kamu mau, apa yang akan dikerjakan, dan manfaatnya buat Cavallery. Kami terbuka buat idemu.</p></details>
   <details><summary>Harus kirim portofolio?</summary><p>Tidak wajib, di semua divisi. Kalau punya, tempel linknya (Drive, Behance, dan sejenisnya) dan pastikan aksesnya bisa dibuka. Karya latihan juga boleh.</p></details>
   <h3 class="fq">Mengisi form</h3>
@@ -239,31 +239,31 @@ const el=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const[
 
 /* grup -> sub-divisi: n = nama, t = tugas, v = yang dinilai, offline = tanya kesiapan offline */
 const DIV=[
- {g:'Koordinator Lapangan',s:'Kegiatan offline dan dokumentasi',info:'Wajib berdomisili di Jabodetabek, karena sebagian besar event kita dan JKT48 ada di sana.',sub:[
-  {n:'Koordinasi Lapangan',t:'Mengoordinasi kegiatan di lapangan, membagi tugas, mengatasi kendala mendadak.',v:'Mau belajar memimpin dan mengatur acara, enak diajak koordinasi, tetap tenang cari solusi',offline:1},
-  {n:'Dokumenter Event',t:'Memotret dan merekam kegiatan, merapikan arsip dokumentasi.',v:'Suka memotret atau merekam, mau ngulik cara menangkap momen, rapi menyimpan file. Alat seadanya juga gapapa',offline:1}]},
+ {g:'Lapangan & Event',s:'Kegiatan offline dan dokumentasi',info:'Wajib berdomisili di Jabodetabek, karena sebagian besar event kita dan JKT48 ada di sana.',sub:[
+  {n:'Koordinator Lapangan',t:'Mengoordinasi kegiatan di lapangan, membagi tugas, mengatasi kendala mendadak.',v:'Mau belajar memimpin dan mengatur acara, enak diajak koordinasi, tetap tenang cari solusi',offline:1},
+  {n:'Dokumentasi Acara',t:'Memotret dan merekam kegiatan, merapikan arsip dokumentasi.',v:'Suka memotret atau merekam, mau ngulik cara menangkap momen, rapi menyimpan file. Alat seadanya juga gapapa',offline:1}]},
  {g:'Humas',s:'Hubungan luar dan anggota',sub:[
   {n:'Humas',t:'Menjadi penghubung dengan fanbase lain, media partner, dan pihak luar.',v:'Ramah, sopan, mau belajar menjalin kenalan dan ngobrol dengan pihak luar'},
   {n:'Moderator',t:'Menjaga grup, menyambut anggota baru, menengahi keributan.',v:'Sabar, mau mendengar dua sisi, mau belajar menengahi dengan adil'}]},
- {g:'Desain',s:'Desain dan ilustrasi',sub:[
-  {n:'Designer Graphic',t:'Ada dua penempatan. Fanbase: poster dan aset visual fanbase. eSports: poster pertandingan, roster, player card.',v:'Tertarik sama desain, mau ngulik tools dan referensi, santai menerima revisi'},
-  {n:'Artist 2D',t:'Menggambar ilustrasi dan karakter.',v:'Suka menggambar, gaya apa pun boleh, mau terus latihan dan coba hal baru'},
-  {n:'3D Modeler',t:'Modeling 3D dan animasi. Misalnya pakai Blender, Cinema 4D, atau Roblox Studio.',v:'Penasaran sama 3D atau animasi, lagi ngulik juga boleh, mau berbagi proses dan belajar bareng'}]},
- {g:'Tim Operasional',s:'Sosial media, tulisan, dan video',sub:[
+ {g:'Desain & Ilustrasi',s:'Desain dan ilustrasi',sub:[
+  {n:'Desainer Grafis',t:'Ada dua penempatan. Fanbase: poster dan aset visual fanbase. Esports: poster pertandingan, roster, player card.',v:'Tertarik sama desain, mau ngulik tools dan referensi, santai menerima revisi'},
+  {n:'Ilustrator 2D',t:'Menggambar ilustrasi dan karakter.',v:'Suka menggambar, gaya apa pun boleh, mau terus latihan dan coba hal baru'},
+  {n:'3D Modeler & Animator',t:'Modeling 3D dan animasi. Misalnya pakai Blender, Cinema 4D, atau Roblox Studio.',v:'Penasaran sama 3D atau animasi, lagi ngulik juga boleh, mau berbagi proses dan belajar bareng'}]},
+ {g:'Media & Konten',s:'Media sosial, tulisan, dan video',sub:[
   {n:'Content Planner',t:'Menyusun jadwal dan ide konten.',v:'Suka cari ide, penasaran sama tren, mau belajar menyusun jadwal konten'},
-  {n:'Social Media Handler',t:'Memposting konten, membalas interaksi, memantau engagement.',v:'Nyaman ngobrol di medsos, mau belajar gaya bahasa fanbase, bisa diandalkan soal jadwal posting'},
+  {n:'Admin Media Sosial',t:'Memposting konten, membalas interaksi, memantau engagement.',v:'Nyaman ngobrol di medsos, mau belajar gaya bahasa fanbase, bisa diandalkan soal jadwal posting'},
   {n:'Copywriter',t:'Menulis caption, berita, dan pengumuman.',v:'Suka menulis, mau terus latihan, terbuka kalau tulisannya dikoreksi'},
   {n:'Video Editor',t:'Mengedit video pendek dan dokumentasi.',v:'Suka utak-atik video, mau belajar cerita yang enak ditonton. Ngedit di HP juga boleh'}]},
- {g:'E-Sport',s:'Tim dan kegiatan game',sub:[
-  {n:'Admin eSports',t:'Mengurus tim, jadwal main, dan turnamen.',v:'Suka dunia game, mau belajar mengurus tim dan turnamen, enak diajak komunikasi'},
-  {n:'Social Media Handler eSports',t:'Mengelola akun eSports: posting jadwal dan hasil pertandingan, membalas interaksi.',v:'Ngikutin atau penasaran sama eSports, mau belajar update cepat dan seru'}]},
- {g:'IT',s:'Situs dan mini game',sub:[
-  {n:'Web / Developer',t:'Merawat situs, form, dan mini game.',v:'Suka ngoding atau lagi belajar, mau ngulik kalau ada error, hati-hati sama data orang'}]},
+ {g:'Esports',s:'Tim dan kegiatan game',sub:[
+  {n:'Admin Esports',t:'Mengurus tim, jadwal main, dan turnamen.',v:'Suka dunia game, mau belajar mengurus tim dan turnamen, enak diajak komunikasi'},
+  {n:'Media Sosial Esports',t:'Mengelola akun Esports: posting jadwal dan hasil pertandingan, membalas interaksi.',v:'Ngikutin atau penasaran sama Esports, mau belajar update cepat dan seru'}]},
+ {g:'Web & IT',s:'Situs dan mini game',sub:[
+  {n:'Web Developer',t:'Merawat situs, form, dan mini game.',v:'Suka ngoding atau lagi belajar, mau ngulik kalau ada error, hati-hati sama data orang'}]},
  {g:'Usulan sendiri',s:'Punya ide peran lain? Ajukan di sini',sub:[
   {n:'Usulan sendiri',t:'Kamu yang tentukan perannya. Kami terbuka buat yang mau menuangkan kreativitas.',v:'Punya ide dan semangat mencobanya. Belum jago gapapa, kita bisa berkembang bareng'}]}];
 const ROLES=DIV.flatMap(g=>g.sub);
 const OWN='Usulan sendiri';
-const DESIGN='Designer Graphic';
+const DESIGN='Desainer Grafis';
 /* ikon, judul, penjelasan, di mana, yang perlu kamu lakukan */
 const FLOW=[
  ['📝','Daftar online','Isi form dan kirim.','Website','Catat nomor pendaftaranmu'],
@@ -292,7 +292,7 @@ const STEPS=[
   {n:'jam_minggu',l:'Perkiraan waktu untuk Cavallery per minggu',t:'radio',r:1,o:['Di bawah 3 jam','3–7 jam','8–14 jam','15 jam ke atas'],note:'Menilai komitmen secara terukur.'}]},
  {title:'Bagian B: Divisi',f:[
   {n:'divisi',l:'Divisi utama',t:'select',r:1,note:'Menentukan materi interview.'},
-  {n:'penempatan',l:'Penempatan Designer Graphic',t:'radio',r:1,o:['Fanbase','eSports'],only:DESIGN,alt:1,note:'Satu peran, dua penempatan.'},
+  {n:'penempatan',l:'Penempatan Desainer Grafis',t:'radio',r:1,o:['Fanbase','Esports'],only:DESIGN,alt:1,note:'Satu peran, dua penempatan.'},
   {n:'usulan_nama',l:'Nama peran atau divisi yang kamu usulkan',t:'text',r:1,max:60,only:OWN,note:'Muncul kalau pilih Usulan sendiri.'},
   {n:'usulan_ide',l:'Apa yang mau kamu kerjakan, dan apa manfaatnya buat Cavallery?',t:'textarea',r:1,min:40,max:600,only:OWN,note:'Bahan penilaian usulan. Tim memutuskan apakah peran ini dibuka.'},
   {n:'divisi_alt',l:'Divisi cadangan',t:'select',h:'Harus beda dari divisi utama.',note:'Opsional.'},
